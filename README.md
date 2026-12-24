@@ -1,6 +1,6 @@
 # PassGuard — Digital Password Strength Awareness Tool
 
-A lightweight, privacy-first frontend project built with pure **HTML, CSS, and minimal JavaScript** (no backend required).
+A lightweight, privacy-first frontend project built with pure **HTML, CSS, and minimal JavaScript** 
 
 ## Features
 - **Real-Time Password Strength Meter:** Scores passwords into *Weak*, *Fair*, *Good*, or *Strong* with clear visual and text feedback.
