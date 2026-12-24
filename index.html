@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassGuard — Digital Password Strength Awareness Tool</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">PG</span>
+        <div>
+          <p class="brand-name">PassGuard</p>
+          <p class="brand-sub">Digital Password Strength Awareness Tool</p>
+        </div>
+      </div>
+      <span class="privacy-pill">100% Local · Nothing Sent Online</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro">
+      <h1>Check how strong your password really is.</h1>
+      <p>
+        Test any password or passphrase below. Everything runs purely in your
+        browser using basic JavaScript—your input never leaves this page.
+      </p>
+    </section>
+
+    <!-- Primary Analyzer Card -->
+    <section class="card analyzer-card" aria-labelledby="analyzer-heading">
+      <h2 id="analyzer-heading" class="visually-hidden">Password Analyzer</h2>
+
+      <form id="password-form" novalidate>
+        <div class="field-header">
+          <label for="password-input" class="field-label">Enter a password to test</label>
+          <span id="char-count" class="char-count">0 characters</span>
+        </div>
+
+        <div class="input-row">
+          <input
+            id="password-input"
+            name="password"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="password-hint"
+            placeholder="Type or paste a password..."
+          />
+          <button
+            type="button"
+            id="toggle-visibility"
+            class="btn btn-secondary"
+            aria-pressed="false"
+            aria-label="Show password"
+          >
+            Show
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">
+            Clear
+          </button>
+        </div>
+        <p id="password-hint" class="hint-text">
+          Tip: Pasting is enabled. Try at least 12 characters or a multi-word passphrase.
+        </p>
+      </form>
+
+      <!-- Strength Meter -->
+      <div class="meter-section">
+        <div class="meter-header">
+          <span class="meter-title">Strength Rating</span>
+          <span id="strength-badge" class="strength-badge level-empty">Waiting for input</span>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div id="meter-fill" class="meter-fill level-empty"></div>
+        </div>
+        <p id="crack-estimate" class="estimate-text">
+          Start typing to see your strength breakdown and improvement tips.
+        </p>
+      </div>
+
+      <!-- Checklist + Guidance -->
+      <div class="details-grid">
+        <div class="panel">
+          <h3>Security Checklist</h3>
+          <ul id="checklist" class="checklist">
+            <li data-check="length" class="check-item">
+              <span class="check-icon" aria-hidden="true">○</span>
+              <span>At least 12 characters (8+ minimum)</span>
+            </li>
+            <li data-check="lower" class="check-item">
+              <span class="check-icon" aria-hidden="true">○</span>
+              <span>Includes lowercase letters (a–z)</span>
+            </li>
+            <li data-check="upper" class="check-item">
+              <span class="check-icon" aria-hidden="true">○</span>
+              <span>Includes uppercase letters (A–Z)</span>
+            </li>
+            <li data-check="number" class="check-item">
+              <span class="check-icon" aria-hidden="true">○</span>
+              <span>Includes numbers (0–9)</span>
+            </li>
+            <li data-check="symbol" class="check-item">
+              <span class="check-icon" aria-hidden="true">○</span>
+              <span>Includes special symbols (!@#$%...)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Awareness Feedback</h3>
+          <ul id="feedback-list" class="feedback-list">
+            <li>Type a password or click a sample below to see common pitfalls.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Demo Examples for Quick Testing -->
+      <div class="examples-bar">
+        <span class="examples-label">Try quick examples:</span>
+        <div class="example-buttons">
+          <button type="button" class="btn btn-chip" data-example="123456">
+            Weak: 123456
+          </button>
+          <button type="button" class="btn btn-chip" data-example="BlueSky26">
+            Fair: BlueSky26
+          </button>
+          <button type="button" class="btn btn-chip" data-example="Cedar-River-49!Moon">
+            Strong: Passphrase
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Guide Cards -->
+    <section class="guide-section" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">4 Simple Rules for Stronger Passwords</h2>
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <h3>1. Length Beats Complexity</h3>
+          <p>
+            Every extra character multiplies the number of guesses an attacker
+            needs. A 14-character passphrase is far stronger than an 8-character
+            word with <code>@</code> swapped for <code>a</code>.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>2. Avoid Predictable Patterns</h3>
+          <p>
+            Hackers try common words (<code>password</code>, <code>admin</code>),
+            keyboard walks (<code>qwerty</code>), and number sequences
+            (<code>123456</code>) within milliseconds.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>3. Use Random Passphrases</h3>
+          <p>
+            Combine 3–4 unrelated words with numbers or symbols—for example,
+            <code>Cedar-River-49!Moon</code>—so it is easy to remember yet hard
+            to crack.
+          </p>
+        </article>
+
+        <article class="card guide-card">
+          <h3>4. Never Reuse Passwords</h3>
+          <p>
+            If one website suffers a data breach, attackers test that same email
+            and password across banking, email, and social accounts.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      PassGuard · Pure HTML, CSS &amp; Minimal JavaScript · End-Semester Project
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
