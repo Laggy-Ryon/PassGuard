@@ -1,6 +1,6 @@
 # PassGuard — Digital Password Strength Awareness Tool
 
-A lightweight, privacy-first frontend project built with pure **HTML, CSS, and minimal JavaScript**.
+A lightweight, privacy-first frontend project built with pure **HTML, CSS, and JavaScript**.
 
 **Live Demo:** [https://passguard-seven.vercel.app/](https://passguard-seven.vercel.app/)
 
